@@ -25,7 +25,10 @@ const analysisModel = genAI.getGenerativeModel({
 });
 
 // Generierung: neues unified SDK (nötig für Image Generation)
+// Standard: Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite) – schnellstes und günstigstes Gemini-Bildmodell
+// Alternativen z. B.: gemini-nano-banana-3, gemini-nano-banana-2.1, gemini-3.1-flash-image, gemini-3-pro-image
 const genAINew = new GoogleGenAI({ apiKey });
+const imageModel = process.env.GEMINI_IMAGE_MODEL ?? "gemini-3.1-flash-lite-image";
 
 const server = new McpServer({ name: "vision", version: "2.0.0" });
 
@@ -89,7 +92,7 @@ server.tool(
     mkdirSync(dirname(savePath), { recursive: true });
 
     const response = await genAINew.models.generateContent({
-      model: "gemini-3.1-flash-image-preview",
+      model: imageModel,
       contents: prompt,
       config: { responseModalities: ["Text", "Image"] },
     });

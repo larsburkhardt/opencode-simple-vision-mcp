@@ -21,7 +21,23 @@ Edit `.env` and add your API key:
 ```env
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-3.5-flash
+GEMINI_IMAGE_MODEL=gemini-3.1-flash-lite-image
 ```
+
+`GEMINI_MODEL` is the model used by `analyze_image`, `GEMINI_IMAGE_MODEL` is the model used by `generate_image`.
+
+### Image generation model
+
+Default: `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite) — the fastest and cheapest Gemini image model
+(~$0.034 per 1K image). Other options via `GEMINI_IMAGE_MODEL`:
+
+| Model | Description | ~Cost per 1K image |
+|-------|-------------|--------------------|
+| `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite — fastest, cheapest (default) | $0.0336 |
+| `gemini-nano-banana-3` | Nano Banana 3 — newest generation, higher text/thinking pricing | $0.0336 |
+| `gemini-nano-banana-2.1` | Nano Banana 2.1 — Flash-level efficiency | $0.0336 |
+| `gemini-3.1-flash-image` | Nano Banana 2 — previous workhorse | $0.067 |
+| `gemini-3-pro-image` | Nano Banana Pro — premium quality | $0.134 |
 
 ## Handshake test
 
@@ -98,6 +114,6 @@ analyze_image C:\path\to\image.jpg "What UI elements can you see?"
 
 **`GEMINI_API_KEY` not found:** Make sure `.env` exists in the project directory and contains the key (no quotes around the value).
 
-**404 from Gemini API:** The configured model may be deprecated — set `GEMINI_MODEL` to `gemini-3.5-flash` in `.env`.
+**404 from Gemini API:** The configured model may be deprecated — set `GEMINI_MODEL` to `gemini-3.5-flash` (analysis) or `GEMINI_IMAGE_MODEL` to `gemini-3.1-flash-lite-image` (generation) in `.env`.
 
 **`File not found`:** Always use absolute paths (no `~/` tilde notation). The script resolves `~/Desktop` automatically for generated images.
